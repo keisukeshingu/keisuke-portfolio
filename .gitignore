@@ -4,3 +4,6 @@ Thumbs.db
 
 # Large files exceeding GitHub 100MB limit
 img/library/quark/045-gill-sans-specimen.svg
+
+# Readable sources of password-protected pages (never publish)
+_private/
