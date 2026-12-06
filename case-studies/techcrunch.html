@@ -23,7 +23,10 @@
   }
   /* ── Page-specific: metrics 3-col ── */
   .metrics__grid { grid-template-columns: repeat(3, 1fr); }
-  .tc-stills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .tc-stage { margin: 32px 0 0; border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; }
+  .tc-stage img { width: 100%; display: block; }
+  .tc-stage__caption { font-size: 12px; color: var(--ink-60); padding: 10px 16px; margin: 0; border-top: 1px solid var(--rule-40); background: var(--paper); }
+  .tc-stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
   .tc-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; }
   @media (max-width: 600px) { .tc-stills { grid-template-columns: 1fr; } }
 </style>
@@ -99,7 +102,16 @@
   <p>I ran the visual identity of TechCrunch Disrupt for five years. Over that time the look helped set the conference apart as one of the premier tech events in the Bay Area.</p>
   <p>The film above is a short digest of the title animations.</p>
 
+  <div class="tc-stage">
+    <img src="../img/library/techcrunch/disrupt-stage-screen.jpg" alt="The Disrupt San Francisco 2016 stage before a session: two empty armchairs and a clear lectern in front of a huge screen showing the green 3D city animation" loading="lazy">
+    <p class="tc-stage__caption">Disrupt San Francisco 2016 · the city animation running on the main stage screen</p>
+  </div>
+
   <div class="tc-stills">
+    <img src="../img/library/techcrunch/disrupt-tc-map.jpg" alt="The TC mark over a green line map of San Francisco" loading="lazy">
+    <img src="../img/library/techcrunch/disrupt-title-bridge.jpg" alt="The Disrupt title over a green wireframe bridge" loading="lazy">
+    <img src="../img/library/techcrunch/disrupt-wordmark.jpg" alt="The TechCrunch wordmark over a green 3D city" loading="lazy">
+    <img src="../img/library/techcrunch/disrupt-tc-city.jpg" alt="The TC mark over the green 3D city seen from above" loading="lazy">
     <img src="../img/library/techcrunch/disrupt-bridge.jpg" alt="Green wireframe view of a San Francisco bridge with floating squares of light" loading="lazy">
     <img src="../img/library/techcrunch/disrupt-sf-map.jpg" alt="Green line map of San Francisco seen from above, with the street grid and parks" loading="lazy">
   </div>
