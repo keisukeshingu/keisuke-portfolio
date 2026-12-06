@@ -155,6 +155,14 @@
       <h2 class="stard-section__title">UX Normalization as Strategy</h2>
       <div class="stard-section__body">
         <p>The core design insight was that UX coherence and data coherence are independent problems. A well-designed presentation layer can make heterogeneous data feel unified to users long before engineers solve schema compatibility at the API layer. The UX normalization layer I designed did three things simultaneously.</p>
+      </div>
+      <div class="cs-artifact" style="margin-bottom: 32px">
+        <img src="../img/library/tdk/sensei-platform-worker.jpg"
+             alt="An engineer at a workbench using the TDK SensEI edgeRX platform on a laptop: a sensor's overview page with its specifications, sensor data and installation details"
+             loading="lazy">
+        <p class="cs-artifact__caption">TDK SensEI edgeRX · the sensor overview in the platform: one page for a device's specifications, live sensor data and installation</p>
+      </div>
+      <div class="stard-section__body">
         <p>First, it defined a progressive disclosure model for three distinct user types: a single 0–100 machine health score for plant managers who need status at a glance; per-sensor summary cards with sparkline trend lines for reliability engineers who need to prioritize maintenance queues; and full domain-specific visualization — FFT spectral analysis, raw waveforms, time-series correlation — for domain specialists who need to diagnose root cause. The same underlying data, three completely different interfaces, each appropriate to the decision being made.</p>
         <p>Second, it unified alert taxonomy across all three sensor platforms into a consistent 4-level severity system (Normal / Watch / Warning / Critical), with standardized confidence display across all ML model outputs. An alert from InvenSense's vibration sensor and one from Qeexo's acoustic model would now look and behave identically in the interface — even though their underlying representations were different.</p>
         <p>Third, it introduced cross-sensor correlation views that surfaced a single correlated insight from what previously appeared as three separate, unrelated alerts. A vibration anomaly, an acoustic emission pattern, and a temperature spike from three different sensors on the same machine became one "bearing fatigue likely within 72 hours" card — with a specific recommended action and the cost of action versus inaction.</p>
