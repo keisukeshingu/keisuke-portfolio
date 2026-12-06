@@ -47,6 +47,12 @@
   @media (max-width: 767px) {
 
   }
+  .ctrl-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0 0; }
+  .ctrl-thumbs figure { margin: 0; border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; background: var(--paper); }
+  .ctrl-thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .ctrl-thumbs figcaption { font-size: 12px; color: var(--ink-60); padding: 8px 12px; border-top: 1px solid var(--rule-40); }
+  .ctrl-thumbs__note { font-size: 12px; color: var(--ink-60); margin: 10px 0 32px; }
+  @media (max-width: 600px) { .ctrl-thumbs { grid-template-columns: 1fr; } }
   /* ===== Animation Layer (v1_animation) ===== */
   #snow-zone { position: relative; overflow: hidden; }
   #snow-zone img { position: relative; z-index: 2; }
@@ -80,15 +86,15 @@
     <p class="cs-hero__brand">Beatport → Native Instruments</p>
   </div>
   <div class="reveal" style="transition-delay: 0.1s">
-    <h1 class="cs-hero__title">Building the <span class="bold">Supply Side</span> of Electronic Music</h1>
+    <h1 class="cs-hero__title">From the <span class="bold">Label's Upload</span> to the <span class="bold">DJ's Hands</span></h1>
   </div>
   <div class="reveal" style="transition-delay: 0.15s">
-    <p class="cs-hero__statement">I built the supply-side infrastructure for Beatport's label portal, then moved to Native Instruments to work on Traktor — closing the loop from distribution to live performance.</p>
+    <p class="cs-hero__statement">At Beatport I worked in the Research Lab and on the label portal, the tool labels use to deliver their music. At Native Instruments I worked on Traktor, the software and controllers DJs play that music with. Together they showed me the whole journey of one record.</p>
   </div>
   <div class="reveal" style="transition-delay: 0.2s">
-    <div class="cs-hero__image" data-kanji="律" style="background:linear-gradient(160deg, #060606 0%, #0e0e0e 100%); --hero-kanji-color:rgba(255,255,255,0.03); padding:0;">
-      <div style="width:100%;min-height:420px;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-      <span class="cs-hero__image-label">Beatport Platform · Label Portal · Native Instruments Traktor</span>
+    <div class="cs-hero__image" data-kanji="律" style="background:linear-gradient(160deg, #060606 0%, #0e0e0e 100%); --hero-kanji-color:rgba(255,255,255,0.03);">
+      <img src="../img/library/beatport/traktor-pro-4-decks.jpg" alt="Traktor Pro 4 with four decks of coloured waveforms above the track collection" loading="eager">
+      <span class="cs-hero__image-label">Native Instruments · Traktor Pro 4, today's version</span>
     </div>
   </div>
 </section>
@@ -98,7 +104,7 @@
   <div class="overview-bar__inner">
     <div class="overview-bar__item">
       <p class="overview-bar__label">Role</p>
-      <p class="overview-bar__value">Platform Strategy (Beatport) · Product Manager (Traktor)</p>
+      <p class="overview-bar__value">Research Lab · Product Manager</p>
     </div>
     <div class="overview-bar__item">
       <p class="overview-bar__label">Timeline</p>
@@ -106,11 +112,11 @@
     </div>
     <div class="overview-bar__item">
       <p class="overview-bar__label">Scope</p>
-      <p class="overview-bar__value">B2B Label Portal · Digital Distribution · DJ Software</p>
+      <p class="overview-bar__value">Label tools · DJ software and hardware</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Output</p>
-      <p class="overview-bar__value">Label CMS · Market Expansion · Traktor Integration</p>
+      <p class="overview-bar__label">Takeaway</p>
+      <p class="overview-bar__value">One track, from upload to performance</p>
     </div>
   </div>
 </div>
@@ -118,59 +124,61 @@
 <!-- ===== TAGS ===== -->
 <div class="tags reveal">
   <span class="tag">Beatport</span>
+  <span class="tag">Research Lab</span>
   <span class="tag">Label Portal</span>
-  <span class="tag">B2B Platform</span>
-  <span class="tag">Supply-Side Strategy</span>
   <span class="tag">Digital Distribution</span>
-  <span class="tag">Content Management</span>
   <span class="tag">Native Instruments</span>
   <span class="tag">Traktor</span>
-  <span class="tag">Electronic Music</span>
-  <span class="tag">Creator Marketplace</span>
-  <span class="tag">Market Expansion</span>
+  <span class="tag">DJ Software</span>
+  <span class="tag">Controller Hardware</span>
+  <span class="tag">Interface Design</span>
+  <span class="tag">Product Management</span>
 </div>
 
 <!-- ===== BRIEF NARRATIVE ===== -->
 <div class="brief-content reveal">
 
-  <h3>The Platform</h3>
-  <p>Beatport is the definitive distribution platform for electronic music, where every major and independent label needed to exist in the professional DJ ecosystem. At its peak, Beatport wasn't competing for the market — it was the market.</p>
+  <h3>Two Companies, One Journey</h3>
+  <p>A dance track has two lives. First a label prepares it: the audio, the artwork, the names, the genre, the release date. Later a DJ plays it in front of a room. I was lucky to work on both ends, first at Beatport and then at Native Instruments.</p>
 
-  <p>The critical challenge was the supply side: the infrastructure that powers what the storefront shows. You can't sell what isn't uploaded correctly, can't surface releases without proper metadata, and can't build a market with broken label tools.</p>
+  <h3>Beatport: The Research Lab and the Label Portal</h3>
+  <p>Beatport is the store where DJs buy music. My work was on the side most people never see. In the Research Lab I explored where the product could go next. On the label portal I worked on the tool labels use to upload audio, set prices, fill in metadata and follow how a release performs.</p>
 
-  <h3>The Label Portal</h3>
-  <p>I led product on Beatport's B2B label portal — the CMS that labels use to upload audio, set pricing, manage metadata, and track catalogue performance. Major labels like Toolroom, Defected, and Bedrock, along with thousands of independent operations, managed their entire supply relationship through this system.</p>
+  <p>Labels are not one kind of user. Some are teams delivering many releases a week. Others are one person with a laptop. The portal had to work for both: fast for people who use it every day, and clear for people who use it once a month.</p>
 
-  <p>Supply-side product challenges differ fundamentally from consumer UX: labels need high-volume batch operations, complex metadata, audio validation, and business-critical release timing. The portal had to serve both sophisticated major-label teams and solo operators working from laptops.</p>
+  <p>What I enjoyed most was how far a small decision travels. The way a genre field is designed changes how a release is tagged. That changes what a DJ finds on a Friday afternoon, and what a room hears that night.</p>
 
-  <div class="inline-image inline-image--dark" data-kanji="盤" data-label="Technics SL-1200 · The Record That Started the Supply Chain">
-      <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-      <span class="inline-image__label">Technics SL-1200 · The Record That Started the Supply Chain</span>
-    </div>
 
-  <h3>Platform Strategy</h3>
-  <p>Platform strategy meant expanding from the supply side: increasing content volume and quality, bringing in new label categories, and making Beatport the priority in distribution decisions. Tool structure shapes user behavior and downstream market outcomes.</p>
-
-  <p>Every decision about the portal cascades through the ecosystem: affecting what gets distributed, how it's priced, what audiences discover, and what DJs play. Understanding these feedback loops became my core lens for platform design.</p>
-
-  <p class="pull-quote">Beatport is where DJs buy music. I built the other side — the system that gets it there.</p>
-
-  <div class="inline-image" data-kanji="盤" data-label="Beatport · Electronic Music · DJ Culture · The Platform Ecosystem">
-    <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-    <span class="inline-image__label">Beatport Platform · DJ Culture · Electronic Music Ecosystem</span>
+  <div class="cs-artifact" style="margin-bottom: 32px">
+    <img src="../img/library/beatport/beatport-top-page.jpg" alt="The Beatport top page: new releases, DJ charts and the Beatport Top 10" loading="lazy">
+    <p class="cs-artifact__caption">Beatport today · the top page, where a label's release reaches DJs</p>
   </div>
 
-  <h3>Native Instruments → Traktor</h3>
-  <p>Beatport and Native Instruments were deeply intertwined — Beatport was the distribution, Traktor was the performance software. Moving to Native Instruments as Product Manager completed the loop from distribution infrastructure to live performance software.</p>
+  <p class="pull-quote">Beatport is where DJs buy music. I worked on the other side, the part that gets the music there.</p>
 
-  <p>Traktor is professional DJ software requiring fluency in audio architecture and professional DJ workflows: cueing, transitions, waveform displays, and controller mappings. I'd been running real-time audio-visual systems at festivals while working on this — the two were never separate.</p>
+  <h3>Native Instruments: Traktor</h3>
+  <p>Moving to Native Instruments took me to the other end of the journey. Traktor is DJ software, and it is also the controllers built for it. My work covered three things: product management for the software, the hardware controllers and how they fit it, and the interface itself.</p>
 
-  <div class="inline-image" data-kanji="波" data-label="Audio Waveforms · The Signal From Beatport to Traktor to Room">
-      <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-      <span class="inline-image__label">Audio Waveforms · The Signal From Beatport to Traktor to Room</span>
-    </div>
+  <p>A DJ has no attention to spare for the screen. Their eyes are on the room and their hands are on the controller. So the design question is rarely what to add. It is what the DJ can stop looking at. A waveform should show where the track is going at a glance. A knob should do what the hand expects without a look.</p>
 
-  <p>Working across the full stack — supply infrastructure, distribution mechanics, creator tooling, and performance software — provides a platform design model few product roles offer. Every decision cascades through the ecosystem.</p>
+  <div class="cs-artifact" style="margin-bottom: 32px">
+    <img src="../img/library/beatport/traktor-midi-mapping.jpg" alt="Close view of a MIDI controller beside a mixer: rows of knobs, lit buttons and small displays mapped to Traktor" loading="lazy">
+    <p class="cs-artifact__caption">Traktor Pro 4 · MIDI integration: any controller's knobs and buttons can be mapped to the software</p>
+  </div>
+
+  <p>Working on hardware and software together taught me to treat them as one instrument. A feature is finished only when the screen, the button and the sound agree. During these years I was also performing live visuals at festivals, so I felt the same pressure from the performer's side.</p>
+
+  <div class="ctrl-thumbs">
+    <figure><img src="../img/library/beatport/traktor-x1.jpg" alt="Traktor X1 controller, seen from above" loading="lazy"><figcaption>Traktor X1</figcaption></figure>
+    <figure><img src="../img/library/beatport/traktor-z1.jpg" alt="Traktor Z1 mixer controller" loading="lazy"><figcaption>Traktor Z1</figcaption></figure>
+    <figure><img src="../img/library/beatport/traktor-mx2.jpg" alt="Traktor MX2 two-deck controller" loading="lazy"><figcaption>Traktor MX2</figcaption></figure>
+  </div>
+  <p class="ctrl-thumbs__note">Traktor controllers in today's range</p>
+
+  <h3>What I Carry Forward</h3>
+  <p>Seeing both ends changed how I design. The metadata a label types into a form is the same text a DJ reads in a dark booth months later.</p>
+
+  <p>I still work this way. I follow the thing people make all the way to the moment it is used, and I design for the person at each end.</p>
 
 </div>
 
@@ -178,20 +186,16 @@
 <div class="key-highlight reveal">
   <div class="key-highlight__inner">
     <div class="key-highlight__item">
-      <p class="key-highlight__value">Label Portal</p>
-      <p class="key-highlight__label">B2B CMS — supply-side infrastructure for the world's #1 electronic music platform</p>
+      <p class="key-highlight__value">Both Ends</p>
+      <p class="key-highlight__label">Label tools, then performance tools</p>
     </div>
     <div class="key-highlight__item">
-      <p class="key-highlight__value">#1 Platform</p>
-      <p class="key-highlight__label">Beatport — definitive distribution platform for electronic music</p>
+      <p class="key-highlight__value">Research Lab</p>
+      <p class="key-highlight__label">Exploring what Beatport could build next</p>
     </div>
     <div class="key-highlight__item">
-      <p class="key-highlight__value">Full Loop</p>
-      <p class="key-highlight__label">Distribution (Beatport) → Performance (Traktor) — same content lifecycle</p>
-    </div>
-    <div class="key-highlight__item">
-      <p class="key-highlight__value">9 Years</p>
-      <p class="key-highlight__label">Music technology ecosystem — platform, software, live performance</p>
+      <p class="key-highlight__value">One Instrument</p>
+      <p class="key-highlight__label">Traktor software and controllers together</p>
     </div>
   </div>
 </div>

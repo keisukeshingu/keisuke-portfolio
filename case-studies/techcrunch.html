@@ -23,6 +23,9 @@
   }
   /* ── Page-specific: metrics 3-col ── */
   .metrics__grid { grid-template-columns: repeat(3, 1fr); }
+  .tc-stills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .tc-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; display: block; }
+  @media (max-width: 600px) { .tc-stills { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -50,7 +53,7 @@
   <p class="cs-hero__role">Visual Artist / Creative Director · 2016 · San Francisco</p>
 
   <div class="cs-hero__image" data-kanji="革" style="background: linear-gradient(160deg, #050D18 0%, #0A1830 100%);">
-      <div style="width:100%;min-height:420px;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
+      <video src="../video/techcrunch-disrupt-digest.mp4" poster="../img/library/techcrunch/disrupt-title.jpg" controls muted loop playsinline preload="metadata" style="width:100%;display:block;position:relative;z-index:2;" aria-label="Digest of the TechCrunch Disrupt 2016 stage animations: early sketches, then the green San Francisco city, bridge and map sequences with the TechCrunch and Disrupt titles"></video>
         <div class="hero-grid"></div>
     <div class="hero-glow-tc"></div>
     <span class="cs-hero__image-label">TechCrunch Disrupt SF · Moscone Center · 2016</span>
@@ -89,106 +92,14 @@
   </div>
 </div>
 
-<!-- Metrics -->
-<div class="metrics">
-  <div class="metrics__grid">
-    <div class="metrics__item">
-      <p class="metrics__value">3 Days</p>
-      <p class="metrics__label">Moscone Center — every screen, every stage</p>
-    </div>
-    <div class="metrics__item">
-      <p class="metrics__value">10,000+</p>
-      <p class="metrics__label">Attendees — VCs, founders, and press</p>
-    </div>
-    <div class="metrics__item">
-      <p class="metrics__value">2016</p>
-      <p class="metrics__label">San Francisco · Studio ZIRO</p>
-    </div>
-  </div>
-</div>
+<!-- Brief -->
+<div class="brief-content reveal">
+  <p>In 2016 I made the stage visuals for TechCrunch Disrupt in San Francisco, working with Kyle Gordon of Studio ZIRO. The idea was to let the city be the stage: real San Francisco map data, drawn as green lines and blocks, with the TechCrunch and Disrupt marks living inside it.</p>
+  <p>The film above is a short digest of the title animations.</p>
 
-<!-- Content: TOC + Body -->
-<div class="cs-content">
-
-  <!-- Table of Contents -->
-  <aside class="toc reveal">
-    <p class="toc__label">Contents</p>
-    <ul class="toc__list">
-      <li><a href="#context" class="active">Opening Context</a></li>
-      <li><a href="#work">The Work</a></li>
-      <li><a href="#impact">Impact</a></li>
-      <li><a href="#reflection">Reflection</a></li>
-      <li style="margin-top:20px; padding-top:12px; border-top: 1px solid var(--rule-40)"><a href="#recognition">Recognition</a></li>
-    </ul>
-  </aside>
-
-  <!-- ── content-col START ─────────────────────────────────── -->
-  <div>
-
-    <!-- OPENING CONTEXT -->
-    <div id="context" class="stard-section reveal">
-      <p class="stard-section__overline">Context</p>
-      <h2 class="stard-section__title">The Conference That Needed to Look Like Its Own Future</h2>
-      <div class="stard-section__body">
-        <p>TechCrunch Disrupt is the flagship event for the global startup and venture capital ecosystem — three days at Moscone Center in San Francisco where product launches, billion-dollar funding announcements, and Startup Battlefield finals compete for the same audience attention. An audience of 10,000+ people who read visual quality as a proxy for the quality of the ideas on stage.</p>
-        <p>In 2016, I was brought in alongside Kyle Gordon of Studio ZIRO to create the visual identity for the full event — every stage, every keynote, every branded moment across the three-day run. The brief was precise and nearly impossible: build a visual system that looks as forward-thinking as the companies presenting inside it.</p>
-
-        <div class="inline-image inline-image--dark" data-kanji="技">
-          <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-          <span class="inline-image__label">TechCrunch Disrupt SF · Moscone Center · Stage Visuals</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- THE WORK -->
-    <div id="work" class="stard-section reveal">
-      <p class="stard-section__overline">The Work</p>
-      <h2 class="stard-section__title">San Francisco as Data</h2>
-      <div class="stard-section__body">
-        <p>The visual concept started from a question: what does the city itself look like when you reduce it to pure information? Using real geographic map data and height-map elevation models of San Francisco, Kyle and I built a physically accurate, minimalist 3D rendering of the city — every block, every gradient of elevation from the waterfront to Twin Peaks, expressed as clean wireframe geometry. The city's actual structure became the visual system.</p>
-        <p>Multiple camera animations were developed — aerial pull-outs over the Embarcadero, tracking shots through SoMa at street level, slow reveals of the Bay Bridge geometry. Each was designed to feel like data visualization made cinematic: specific to the geography, abstract enough to read as motion-graphic identity rather than documentary footage. TechCrunch's color palette and type system were layered in at the compositing stage, fusing the brand into the geometry rather than sitting on top of it.</p>
-        <p>The delivery system was modular by design. Different camera cuts and timing variations could be assembled for different session types — keynote openers, speaker transitions, stage backgrounds, ambient holds — without requiring re-renders. The production team had a library of components that maintained visual consistency across three full days of programming.</p>
-
-        <div class="inline-image" data-kanji="発">
-          <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-          <span class="inline-image__label">Keynote Motion System · Stage Screens · Session Branding</span>
-        </div>
-
-        <p class="pull-quote">A conference visual system works when it disappears — when the audience stops noticing the screen and starts focusing on the idea. The city render was the stage. The speakers were the story.</p>
-      </div>
-    </div>
-
-    <!-- IMPACT -->
-    <div id="impact" class="stard-section reveal">
-      <p class="stard-section__overline">Impact</p>
-      <h2 class="stard-section__title">Three Days, Every Screen</h2>
-      <div class="stard-section__body">
-        <p>The visual system ran without failure across the full three-day event — every keynote, every stage transition, every ambient screen in the Moscone Center. The modular production approach meant the event team could compose new variations from the asset library in real time as programming shifted, without returning to the original 3D pipeline.</p>
-        <p>For an audience that includes founders, investors, and press who have seen thousands of conference visuals, building from real geographic data rather than generic motion graphics created a system that felt genuinely specific to this event, in this city, in this moment — not interchangeable with any other conference brand.</p>
-      </div>
-    </div>
-
-    <!-- REFLECTION -->
-    <div id="reflection" class="stard-section reveal">
-      <p class="stard-section__overline">Reflection</p>
-      <h2 class="stard-section__title">Specificity as Craft</h2>
-      <div class="stard-section__body">
-        <p>The principle behind the San Francisco data render is one that runs through the whole portfolio: the data that already exists is always more interesting than the data you invent. The city's actual block structure, elevation gradients, and waterfront geometry carry inherent meaning — geographic, cultural, historical. Using it as the visual foundation gives the work specificity that stock motion graphics can never have, no matter how sophisticated the technique.</p>
-        <p>This principle connects directly to how I approach AI interface design. A dashboard that surfaces what the system actually knows, in the form most appropriate to how users actually think, is always more powerful than one that organizes information around what's easy to display. The craft question is the same in both cases: start with the real structure of the thing, and let that structure become the visual logic.</p>
-      </div>
-    </div>
-
-    <!-- RECOGNITION -->
-    <div id="recognition" class="recognition reveal">
-      <p class="recognition__title">Recognition</p>
-      <ul class="recognition__list">
-        <li>TechCrunch Disrupt SF 2016 — Official Visual Identity</li>
-        <li>Studio ZIRO — Kyle Gordon Collaboration</li>
-        <li>Moscone Center · 3-Day · 10,000+ Attendees</li>
-        <li>Geographic Data Visualization · 3D City Rendering</li>
-      </ul>
-    </div>
-
+  <div class="tc-stills">
+    <img src="../img/library/techcrunch/disrupt-bridge.jpg" alt="Green wireframe view of a San Francisco bridge with floating squares of light" loading="lazy">
+    <img src="../img/library/techcrunch/disrupt-sf-map.jpg" alt="Green line map of San Francisco seen from above, with the street grid and parks" loading="lazy">
   </div>
 </div>
 
