@@ -46,10 +46,24 @@
     color: var(--ink-80); margin-top: 24px;
   }
   .hero__quote {
-    font-size: 15px; font-weight: 300; line-height: 1.7;
+    font-size: 18px; font-weight: 600; line-height: 1.6;
     color: var(--ink-60); margin-top: 20px;
     font-style: italic;
   }
+
+  /* ===== Featured film ===== */
+  .feature { padding: 56px 64px 8px; max-width: var(--max-w); margin: 0 auto; }
+  .feature__film { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 1600 / 894; }
+  .feature__film video { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.6s cubic-bezier(.22,1,.36,1), opacity 0.3s; }
+  .feature__film:hover video { transform: scale(1.015); }
+  .feature__open { position: absolute; left: 20px; bottom: 18px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #fff; background: rgba(0,0,0,0.55); padding: 8px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .feature__film:focus-visible { outline: 2px solid var(--shu, #c0392b); outline-offset: 3px; }
+  .feature__text { margin-top: 28px; }
+  .feature__brand { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-40); }
+  .feature__title { font-size: 40px; font-weight: 300; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink-60); margin-top: 10px; text-wrap: balance; }
+  .feature__title .bold { font-weight: 600; color: var(--ink-100); }
+  .feature__title a { color: inherit; text-decoration: none; }
+  .feature__desc { font-size: 13px; font-weight: 300; line-height: 1.65; color: rgb(110, 110, 115); margin-top: 14px; max-width: none; }
 
   /* ===== Section shared ===== */
   .section {
@@ -338,6 +352,8 @@
     .hero { padding: 80px 24px 48px; }
     .hero__heading { font-size: 36px; }
     .section { padding: 48px 24px; }
+    .feature { padding: 32px 24px 0; }
+    .feature__title { font-size: 28px; }
 
     .heritage-grid { grid-template-columns: 1fr; }
     .heritage-card:nth-child(n) { border-right: none; border-bottom: 1px solid var(--rule-40); }
@@ -424,6 +440,25 @@
     <p class="hero__kanji">間 · 朱 · 雪</p>
   </div>
 </section>
+
+<!-- ===== FEATURED: MILIEU SYNTH ===== -->
+<section class="feature reveal" aria-labelledby="feature-title">
+  <a class="feature__film" href="milieusynth.html" aria-label="Open the Milieu Synth project page">
+    <video id="feature-video" src="video/grid-views-tour.mp4" poster="video/grid-views-tour-poster.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" aria-label="Screen recording, 93 seconds, no sound: the Grid channel over Shibuya in 3D, its eight network views, the load pushed to 150 %, and the Forecast channel looking 24 and 36 hours ahead"></video>
+    <span class="feature__open">View the project →</span>
+  </a>
+  <div class="feature__text">
+    <p class="feature__brand">Milieu Synth · AI-Native UX and Data Visualization</p>
+    <h2 class="feature__title" id="feature-title"><a href="milieusynth.html">Visualizing the <span class="bold">invisible</span> — AI-driven data visualization</a></h2>
+  </div>
+  <p class="feature__desc">A visual instrument where every channel is a layer of data or a real-time 3D world, played from a mixer-style desk. Here it runs the electrical grid of Shibuya, Tokyo, in 3D, with eight views of the network and a clock that runs it through a day. It is built in React and Three.js, on my own UI component and interaction library, designed as an AI-ready design system.</p>
+</section>
+<script>
+(function () {
+  var v = document.getElementById('feature-video');
+  if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
+</script>
 
 <!-- A. Divider strip: Hero → Heritage -->
 <div class="divider-strip reveal" style="transition-delay: 0.45s">
