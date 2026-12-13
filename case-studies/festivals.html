@@ -71,6 +71,11 @@
   @media (prefers-reduced-motion: reduce) {
     .weather-hero { display: none !important; }
   }
+  .fest-stills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
+  .fest-stills figure { margin: 0; border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; background: var(--paper); }
+  .fest-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .fest-stills figcaption { font-size: 12px; color: var(--ink-60); padding: 8px 12px; border-top: 1px solid var(--rule-40); }
+  @media (max-width: 600px) { .fest-stills { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -95,18 +100,17 @@
     <a href="../projects.html" class="cs-hero__back">← Projects</a>
   </div>
   <div class="reveal" style="transition-delay: 0.05s">
-    <p class="cs-hero__brand">Robot Heart · Festival Visuals</p>
+    <p class="cs-hero__brand">Festival Visuals · Ultra · Movement · Robot Heart</p>
   </div>
   <div class="reveal" style="transition-delay: 0.1s">
     <h1 class="cs-hero__title">Music and Light as <span class="bold">One Language</span></h1>
   </div>
   <div class="reveal" style="transition-delay: 0.15s">
-    <p class="cs-hero__statement">I built real-time visual engines for Robot Heart, EDC, Ultra, and Detroit Movement — audio-reactive systems synchronized to music that felt like a second instrument, not a backdrop.</p>
+    <p class="cs-hero__statement">For more than a thousand shows I played visuals live beside the DJ. All of it was one long study of synaesthesia: what a sound looks like.</p>
   </div>
   <div class="reveal" style="transition-delay: 0.2s">
     <div class="cs-hero__image" data-kanji="祭" style="background:linear-gradient(160deg, #080008 0%, #140018 100%); --hero-kanji-color:rgba(255,255,255,0.03); padding:0;">
-      <div style="width:100%;min-height:420px;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-      <span class="cs-hero__image-label">Robot Heart · Burning Man · Black Rock Desert</span>
+      <video src="../video/festival-visuals-digest.mp4" poster="../img/library/festivals/festival-poster.jpg" controls muted loop playsinline preload="metadata" style="width:100%;display:block;position:relative;z-index:2;" aria-label="Silent digest of live festival visuals: Ultra Music Festival Miami 2014, Movement Detroit 2014, Avalon Hollywood 2013 and Robot Heart at Burning Man 2015 and 2017"></video>
     </div>
   </div>
 </section>
@@ -116,110 +120,58 @@
   <div class="overview-bar__inner">
     <div class="overview-bar__item">
       <p class="overview-bar__label">Role</p>
-      <p class="overview-bar__value">Visual Systems Engineer · Real-Time Artist</p>
+      <p class="overview-bar__value">VJ · Visual Artist</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Timeline</p>
-      <p class="overview-bar__value">2007–2016</p>
+      <p class="overview-bar__label">Shows</p>
+      <p class="overview-bar__value">More than a thousand</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Platform</p>
-      <p class="overview-bar__value">TouchDesigner · Resolume · Audio-Reactive Systems</p>
+      <p class="overview-bar__label">In the film</p>
+      <p class="overview-bar__value">Ultra · Movement · Avalon · Robot Heart</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Venues</p>
-      <p class="overview-bar__value">Robot Heart · EDC · Ultra · Detroit Movement</p>
+      <p class="overview-bar__label">Theme</p>
+      <p class="overview-bar__value">Synaesthesia</p>
     </div>
   </div>
 </div>
 
 <!-- ===== TAGS ===== -->
 <div class="tags reveal">
+  <span class="tag">Synaesthesia</span>
+  <span class="tag">Live Visuals</span>
+  <span class="tag">Audio-Reactive</span>
+  <span class="tag">Ultra Music Festival</span>
+  <span class="tag">Movement Detroit</span>
   <span class="tag">Robot Heart</span>
   <span class="tag">Burning Man</span>
-  <span class="tag">TouchDesigner</span>
-  <span class="tag">Resolume</span>
-  <span class="tag">Audio-Reactive</span>
-  <span class="tag">BPM · Frequency · Amplitude</span>
-  <span class="tag">Real-Time Rendering</span>
-  <span class="tag">EDC Las Vegas</span>
-  <span class="tag">Ultra Music Festival</span>
-  <span class="tag">Detroit Movement</span>
-  <span class="tag">Generative Art</span>
-  <span class="tag">Projection Mapping</span>
+  <span class="tag">Native Instruments</span>
 </div>
 
 <!-- ===== BRIEF NARRATIVE ===== -->
 <div class="brief-content reveal">
 
-  <h3>Robot Heart</h3>
-  <p>Robot Heart is a rolling art stage at Burning Man — no sponsors, no pre-rendered video, no corporate dressing. I built and ran its real-time visual engine: a system that listened and responded to music directly, where every visual output was a live computation triggered by the audio signal itself.</p>
+  <h3>Seeing Sound</h3>
+  <p>My visual work has always circled one idea: synaesthesia, the sense that a sound has a shape, a colour and a speed. On stage this is not a theory. The room tells you at once when the picture and the sound agree, and when they do not.</p>
 
-  <div class="inline-image" data-kanji="砂" data-label="Black Rock City · Aerial · The Desert Stage">
-      <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-      <span class="inline-image__label">Black Rock City · Aerial · The Desert Stage</span>
-    </div>
+  <h3>What a Thousand Shows Teach</h3>
+  <p>Over the years I played visuals at more than a thousand shows, from club nights to Ultra, Movement and Robot Heart at Burning Man. Night after night, they taught me which instrument belongs with which visual form, which colour, and how fast things should move. A deep bass line asks for something different from a hi-hat, and a warm pad for something different from a sharp synth lead. It is a vocabulary I learned by playing, the way a musician learns an instrument.</p>
 
-  <h3>Building the Engine</h3>
-  <p>TouchDesigner handled generative and audio-reactive graphics; Resolume managed VJ mixing and output routing to LED panels. Together, they formed a system designed for desert conditions with zero fallback — dust, heat, and no recovery time.</p>
-
-  <p class="pull-quote">Music and light aren't two things. They're one thing — and I was engineering both ends of the signal.</p>
-
-  <h3>Audio-Reactive Systems</h3>
-  <p>I built beyond simple amplitude mapping: BPM detection synchronized visual timing to the musical pulse; frequency analysis mapped bass to geometric transformations, mids to color temperature, highs to particle systems. The result was a visual system that participated in the music, not illustrated it — light and sound arrived simultaneously.</p>
-
-  <div class="inline-image inline-image--dark" data-kanji="光" data-label="Festival Main Stage · Real-Time Generative Visuals">
-      <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-      <span class="inline-image__label">Festival Main Stage · Real-Time Generative Visuals</span>
-    </div>
-
-  <h3>The Main Stages</h3>
-  <p>I brought these systems to EDC Las Vegas (100,000+ attendees per night), Ultra Music Festival in Miami (50,000+ per day), Detroit Movement, and Further Future. Each venue demanded reliable, real-time performance at scale without recovery time.</p>
-
-    <div class="inline-image" data-kanji="祭" data-label="Robot Heart · Burning Man · EDC · Festival Main Stages">
-    <div style="position:absolute;inset:0;background:#b4b4b4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2;"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="18" rx="2" stroke="#7a7a7a" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.5" fill="#7a7a7a"/><path d="M2 15 7 10 11 14 14 11 22 18" stroke="#7a7a7a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:11px;color:#7a7a7a;font-family:Inter,sans-serif;letter-spacing:0.05em;text-transform:uppercase;">Image Placeholder</span></div>
-    <span class="inline-image__label">Robot Heart · Black Rock Desert → Main Stage · 100K+ Scale</span>
+  <div class="fest-stills">
+    <figure><img src="../img/library/festivals/ultra-2014.jpg" alt="Crowd under a ceiling of red and white light panels at Ultra Music Festival" loading="lazy"><figcaption>Ultra Music Festival · Miami 2014</figcaption></figure>
+    <figure><img src="../img/library/festivals/movement-2014.jpg" alt="A DJ on a stage with a stepped wall of LED screens at Movement" loading="lazy"><figcaption>Movement · Detroit 2014</figcaption></figure>
+    <figure><img src="../img/library/festivals/avalon-2013.jpg" alt="An artist in front of a large black-and-white screen at Avalon" loading="lazy"><figcaption>Avalon · Hollywood 2013</figcaption></figure>
+    <figure><img src="../img/library/festivals/robot-heart-2015-night.jpg" alt="The Robot Heart sign glowing pink at night above the bus" loading="lazy"><figcaption>Robot Heart · Burning Man 2015</figcaption></figure>
+    <figure><img src="../img/library/festivals/robot-heart-2017-sunset.jpg" alt="Dancers in the heart-shaped cage against the setting sun" loading="lazy"><figcaption>Robot Heart · Burning Man 2017</figcaption></figure>
+    <figure><img src="../img/library/festivals/robot-heart-2015-sunrise.jpg" alt="The Robot Heart bus at sunrise with red light patterns on its LED strip" loading="lazy"><figcaption>Robot Heart · Burning Man 2015</figcaption></figure>
   </div>
 
-  <p>Producing visuals for 100,000 people with zero latency teaches what screen-based practice cannot: latency is felt before it's perceived, and the feedback loop is zero-tolerance.</p>
+  <h3>From the Booth to the Instrument</h3>
+  <p>At Native Instruments, one of my main projects was to connect audio signals to visual parameters, so the music itself could move the image. The stage gave me the instinct. That project turned it into a system.</p>
 
-  <p class="pull-quote">There are no bug fixes at a live festival. The system works or it doesn't, in front of 100,000 people.</p>
+  <p class="pull-quote">Every show asked the same question: what should this sound look like?</p>
 
-</div>
-
-<!-- ===== KEY HIGHLIGHTS ===== -->
-<div class="key-highlight reveal">
-  <div class="key-highlight__inner">
-    <div class="key-highlight__item">
-      <p class="key-highlight__value">Robot Heart</p>
-      <p class="key-highlight__label">Annual residence · Burning Man · Black Rock Desert</p>
-    </div>
-    <div class="key-highlight__item">
-      <p class="key-highlight__value">Audio-Reactive</p>
-      <p class="key-highlight__label">BPM · Frequency · Amplitude — live visual computation</p>
-    </div>
-    <div class="key-highlight__item">
-      <p class="key-highlight__value">100K+</p>
-      <p class="key-highlight__label">Audience scale · EDC Las Vegas · Ultra Music Festival</p>
-    </div>
-    <div class="key-highlight__item">
-      <p class="key-highlight__value">Zero Latency</p>
-      <p class="key-highlight__label">TouchDesigner + Resolume — no recovery time, no fallback</p>
-    </div>
-  </div>
-</div>
-
-<!-- ===== RECOGNITION ===== -->
-<div class="recognition reveal">
-  <p class="recognition__title">Recognition</p>
-  <ul class="recognition__list">
-    <li>Robot Heart — Annual Residence · Burning Man · Black Rock City</li>
-    <li>Further Future 2015 &amp; 2016 — Lead Visual Artist</li>
-    <li>EDC Las Vegas — Stage Visuals · 100K+ Capacity</li>
-    <li>Ultra Music Festival — Live Visual System</li>
-    <li>Detroit Electronic Music Festival — Generative VJ</li>
-    <li>TouchDesigner · Resolume — Production-grade real-time pipeline</li>
-  </ul>
 </div>
 
 <!-- ===== PREV / NEXT ===== -->
