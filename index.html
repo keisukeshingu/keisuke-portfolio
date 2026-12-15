@@ -55,25 +55,17 @@
   .feature { padding: 56px 64px 8px; max-width: var(--max-w); margin: 0 auto; }
   .feature__film { display: block; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
   .feature__film video { width: 100%; height: 100%; display: block; object-fit: contain; }
-  .feature__actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; color: var(--ink-100); font-size: 13px; font-weight: 500; }
-  .feature__actions a, .feature__actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-  .feature__actions a:last-child { margin-left: auto; }
-  .feature__duration { font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink-80); }
-  .feature__toggle { cursor: pointer; background: none; border: 0; color: var(--ink-80); font: inherit; }
-  .feature__toggle::before { content: ""; height: 1em; border-left: 1px solid var(--rule-60); }
-  .feature__toggle[hidden], .feature__player:not([open]) { display: none; }
-  @media (max-width: 435px) {
-    .feature__actions { gap: 8px; font-size: 12px; }
-    .feature__duration { display: none; }
-  }
-  @media (max-width: 345px) { .feature__actions svg { display: none; } }
+  .feature__actions { display: flex; align-items: center; gap: 18px; margin-top: 4px; color: var(--ink-100); font-size: 13px; font-weight: 500; }
+  .feature__actions :is(a, button) { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+  .feature__actions a { margin-left: auto; }
+  .feature__actions button { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; }
+  .feature__actions [hidden] { display: none; }
   .feature__actions :is(a, button):hover { color: var(--particle); }
   .feature :is(a, button):focus-visible { outline: 2px solid var(--shu); outline-offset: 3px; }
-  .feature__player { margin: auto; padding: 0; border: 0; background: transparent; color: white; width: min(1120px, 96vw, calc((100dvh - 100px) * 16 / 9)); }
-  .feature__player::backdrop { background: rgba(0,0,0,.92); }
-  .feature__player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  .feature__close { display: block; margin-left: auto; min-height: 44px; padding: 0 8px; background: none; border: 0; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
-  html:has(.feature__player[open]) { overflow: hidden; }
+  @media (max-width: 435px) {
+    .feature__actions { gap: 12px; font-size: 12px; }
+  }
+  @media (max-width: 345px) { .feature__actions svg { display: none; } }
   .feature__text { margin-top: 28px; }
   .feature__brand { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-40); }
   .feature__title { font-size: 40px; font-weight: 300; line-height: 1.15; letter-spacing: -0.03em; color: var(--ink-60); margin-top: 10px; text-wrap: balance; }
@@ -460,20 +452,26 @@
 <!-- ===== FEATURED: MILIEU SYNTH ===== -->
 <section class="feature reveal" aria-labelledby="feature-title">
   <a class="feature__film" href="milieusynth.html" aria-label="Open the Milieu Synth project page">
-    <video id="feature-video" src="video/milieu-synth-loop.mp4" poster="video/milieu-synth-poster.jpg" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Milieu Synth preview. Raising simulated demand in Shibuya by 50% puts nine of twenty circuits over capacity."></video>
+    <video id="feature-video" src="video/milieu-synth.mp4?v=2" poster="video/milieu-synth-poster.jpg"
+           autoplay muted loop playsinline preload="metadata"
+           aria-label="Milieu Synth, 29 seconds. A mixer controls a simulation of Shibuya’s power grid. The film ends with the Tokyo map rotating inside the full app. Music only."></video>
   </a>
   <div class="feature__actions">
-    <a id="watch-film" href="video/milieu-synth.mp4" aria-label="Watch film with sound, 29 seconds">
-      <svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1v12l10-6z"/></svg>
-      Watch film <span class="feature__duration">0:29</span>
-    </a>
-    <button class="feature__toggle" type="button" aria-controls="feature-video" hidden>Play preview</button>
+    <button id="film-sound" type="button" aria-controls="feature-video" hidden>
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 7h3l5-4v14l-5-4H2z" fill="currentColor" stroke="none"/>
+        <path d="m13 8 5 5m0-5-5 5"/>
+      </svg>
+      <span>Unmute</span>
+    </button>
+    <button id="film-play" type="button" aria-controls="feature-video" hidden>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+        <path d="M2 1v12l10-6z"/>
+      </svg>
+      <span>Play</span>
+    </button>
     <a href="milieusynth.html">View the project →</a>
   </div>
-  <dialog class="feature__player" aria-label="Milieu Synth film">
-    <button type="button" class="feature__close" autofocus>Close ×</button>
-    <video controls playsinline preload="none" poster="video/milieu-synth-poster.jpg" aria-label="Milieu Synth. A mixer controls a 3D simulation of Shibuya’s power grid, showing overloads, the next demand peak and a day of energy use. Music only."></video>
-  </dialog>
   <div class="feature__text">
     <p class="feature__brand">Milieu Synth · AI-Native UX and Data Visualization</p>
     <h2 class="feature__title" id="feature-title"><a href="milieusynth.html">Visualizing the <span class="bold">invisible</span> — AI-driven data visualization</a></h2>
@@ -482,54 +480,41 @@
 </section>
 <script>
 (function () {
-  const preview = document.getElementById('feature-video');
-  const toggle = document.querySelector('.feature__toggle');
-  const watch = document.getElementById('watch-film');
-  const dialog = document.querySelector('.feature__player');
-  const film = dialog.querySelector('video');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let resumePreview = false;
+  const film = document.getElementById('feature-video');
+  const play = document.getElementById('film-play');
+  const sound = document.getElementById('film-sound');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function updateToggle() {
-    toggle.textContent = preview.paused ? 'Play preview' : 'Pause preview';
+  function syncControls() {
+    play.querySelector('span').textContent = film.paused ? 'Play' : 'Pause';
+    play.querySelector('path').setAttribute('d', film.paused
+      ? 'M2 1v12l10-6z' : 'M3 1h3v12H3zM8 1h3v12H8z');
+    sound.querySelector('span').textContent = film.muted ? 'Unmute' : 'Mute';
+    sound.querySelector('path:last-child').setAttribute('d', film.muted
+      ? 'M13 7.5l5 5m0-5-5 5' : 'M13 7q3 3 0 6M16 4q5 6 0 12');
   }
-  function startPreview() {
-    preview.play().catch(updateToggle);
-  }
-  toggle.hidden = false;
-  updateToggle();
-  preview.addEventListener('play', updateToggle);
-  preview.addEventListener('pause', updateToggle);
-  toggle.addEventListener('click', () => preview.paused ? startPreview() : preview.pause());
-  if (!reducedMotion.matches) startPreview();
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) {
-      preview.pause();
-      resumePreview = false;
+
+  film.muted = true;
+  function respectMotion() {
+    if (motion.matches) {
+      film.autoplay = false;
+      film.pause();
     }
+  }
+  respectMotion();
+  motion.addEventListener('change', respectMotion);
+  for (const event of ['play', 'pause', 'volumechange']) {
+    film.addEventListener(event, syncControls);
+  }
+  play.addEventListener('click', () => {
+    if (film.paused) film.play().catch(syncControls);
+    else film.pause();
   });
-
-  // Fetch the full-resolution film only after an explicit request.
-  if (!dialog.showModal) return;
-  watch.setAttribute('aria-haspopup', 'dialog');
-  watch.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    resumePreview = !preview.paused;
-    preview.pause();
-    dialog.showModal();
-    if (!film.hasAttribute('src')) film.src = watch.href;
-    film.currentTime = 0;
-    film.play().catch(() => { /* Native controls allow manual playback. */ });
+  sound.addEventListener('click', () => {
+    film.muted = !film.muted;
   });
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    film.pause();
-    if (resumePreview) startPreview();
-  });
+  play.hidden = sound.hidden = false;
+  syncControls();
 })();
 </script>
 
