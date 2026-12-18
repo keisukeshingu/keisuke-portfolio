@@ -8,12 +8,133 @@
   <link rel="stylesheet" href="../css/nav.css">
   <link rel="stylesheet" href="../css/footer.css">
   <link rel="stylesheet" href="../css/case-study.css">
-<title>Ogilvy / Audi — Case Study | Keisuke Shingu</title>
+<title>Audi Q4 e-tron Launch — Case Study | Keisuke Shingu</title>
+<meta name="description" content="Sound design and creative vendor coordination for the Audi Q4 e-tron Japan launch, Tokyo, November 2022. Listen to the DJ mix I made for the launch while you read.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* All styles from case-study.css */
+  /* ===== Recognition ===== */
+  .recognition {
+    max-width: var(--max-w); margin: 0 auto;
+    padding: 0 64px 64px;
+    border-top: 1px solid var(--rule-40);
+  }
+  .recognition__title {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ink-40);
+    margin-bottom: 16px; padding-top: 48px;
+  }
+  .recognition__list { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .recognition__list li { font-size: 14px; font-weight: 400; color: var(--ink-80); }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  #snow-zone { position: relative; overflow: hidden; }
+  #snow-zone img { position: relative; z-index: 2; }
+  @media (prefers-reduced-motion: reduce) { .weather-hero { display: none !important; } }
+
+  /* ===== Event mix — hero listening card ===== */
+  .mix-card {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
+    margin-top: 28px; padding: 20px 24px;
+    background: var(--white); border: 1px solid var(--rule-40); border-radius: 14px;
+  }
+  .mix-play {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1px solid var(--ink-100); background: var(--ink-100); color: var(--white);
+    display: grid; place-items: center; cursor: pointer;
+    transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .mix-play:hover { transform: scale(1.04); }
+  .mix-play:focus-visible, .mix-mini__btn:focus-visible, .mix-bar:focus-visible { outline: 2px solid var(--shu); outline-offset: 3px; }
+  .mix-play svg, .mix-mini__btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .mix-play .i-pause, .is-playing .mix-play .i-play,
+  .mix-mini__btn .i-pause, .is-playing .mix-mini__btn .i-play { display: none; }
+  .is-playing .mix-play .i-pause, .is-playing .mix-mini__btn .i-pause { display: block; }
+  .mix-meta p { margin: 0; }
+  .mix-meta__label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-40); }
+  .mix-meta__title { font-size: 17px; font-weight: 500; color: var(--ink-100); margin: 4px 0 2px; }
+  .mix-meta__note { font-size: 13px; color: var(--ink-60); }
+  .mix-bar {
+    grid-column: 1 / -1; position: relative; height: 18px; cursor: pointer;
+    display: flex; align-items: center;
+  }
+  .mix-bar::before { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--rule-40); border-radius: 2px; }
+  .mix-bar__fill { position: absolute; left: 0; height: 2px; width: 0; background: var(--shu); border-radius: 2px; }
+  .mix-time { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-60); font-variant-numeric: tabular-nums; margin-top: -8px; }
+
+  /* small level meter that breathes while the mix plays */
+  .mix-eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; margin-left: 8px; vertical-align: 0; }
+  .mix-eq i { width: 2px; height: 3px; background: var(--shu); border-radius: 1px; transition: height 0.2s var(--ease); }
+  .is-playing .mix-eq i { animation: eq 1.2s var(--ease) infinite; }
+  .is-playing .mix-eq i:nth-child(2) { animation-delay: -0.4s; }
+  .is-playing .mix-eq i:nth-child(3) { animation-delay: -0.8s; }
+  @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+  @media (prefers-reduced-motion: reduce) { .is-playing .mix-eq i { animation: none; height: 8px; } }
+
+  /* ===== Floating mini player (after first play) ===== */
+  .mix-mini {
+    position: fixed; right: 20px; bottom: 20px; z-index: 50;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px 10px 10px;
+    background: var(--nav-bg); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+    border: 1px solid var(--rule-40); border-radius: 999px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .mix-mini.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+  .mix-mini__btn {
+    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--ink-100); color: var(--white); display: grid; place-items: center;
+  }
+  .mix-mini__btn svg { width: 14px; height: 14px; }
+  .mix-mini__text { font-size: 12px; color: var(--ink-80); line-height: 1.3; }
+  .mix-mini__text strong { display: block; font-weight: 500; color: var(--ink-100); }
+
+  /* ===== Run of show ===== */
+  .ros { width: 100%; border-collapse: collapse; margin: 28px 0 8px; font-size: 14px; }
+  .ros th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-40); padding: 0 12px 10px 0; border-bottom: 1px solid var(--rule-60); }
+  .ros td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule-40); color: var(--ink-80); vertical-align: top; }
+  .ros td:first-child { font-variant-numeric: tabular-nums; color: var(--ink-100); white-space: nowrap; width: 64px; }
+  .ros td.ros__sound { color: var(--shu); white-space: nowrap; }
+  .brief-content p.ros__caption { font-size: 12px; color: var(--ink-60); margin-bottom: 24px; }
+
+  /* ===== Rooms ===== */
+  .rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0; }
+  .room { border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; background: var(--white); }
+  .room__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0b0d; }
+  .room__body { padding: 16px 20px 18px; }
+  .room--wide { grid-column: 1 / -1; }
+  .room--feature .room__img { aspect-ratio: 21 / 9; }
+  .shot { margin: 32px 0; border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; background: #0b0b0d; }
+  .shot img { width: 100%; display: block; }
+  .shots figcaption { flex: 1; }
+  .shot figcaption, .shots figcaption { font-size: 12px; color: var(--ink-60); padding: 10px 14px; border-top: 1px solid var(--rule-40); background: var(--white); }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 32px 0; }
+  .shots figure { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; background: #0b0b0d; }
+  .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .hero-shot { position: relative; z-index: 2; margin: 16px 0 0; border-radius: 14px; overflow: hidden; background: #0b0b0d; }
+  .hero-shot img { width: 100%; display: block; }
+  .hero-shot figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 11px; letter-spacing: 0.06em; color: rgba(255,255,255,0.75); }
+  .concept-note { font-size: 12px; color: var(--ink-60); margin-top: 8px; }
+  .brief-content .room p.room__name { margin: 0 0 6px; font-size: 15px; font-weight: 500; color: var(--ink-100); margin-bottom: 6px; }
+  .brief-content .room p.room__text { margin: 0; font-size: 14px; color: var(--ink-80); line-height: 1.6; }
+
+  .journey { margin: 32px 0; border: 1px solid var(--rule-40); border-radius: 10px; overflow: hidden; background: var(--paper); }
+  .journey img { width: 100%; display: block; }
+  .journey figcaption { font-size: 12px; color: var(--ink-60); padding: 10px 14px; border-top: 1px solid var(--rule-40); }
+
+  @media (max-width: 767px) {
+    .recognition { padding: 0 24px 40px; }
+    .rooms, .shots { grid-template-columns: 1fr; }
+    .mix-card { padding: 16px; gap: 14px; }
+    .mix-mini { right: 12px; left: 12px; bottom: 12px; }
+    .ros { font-size: 13px; }
+    .ros td.ros__sound { white-space: normal; }
+  }
 </style>
 </head>
 <body>
@@ -38,179 +159,156 @@
     <a href="../projects.html" class="cs-hero__back">← Projects</a>
   </div>
   <div class="reveal" style="transition-delay: 0.05s">
-    <p class="cs-hero__brand">Geometry Ogilvy Japan / Audi</p>
+    <p class="cs-hero__brand">Audi Japan · Geometry Ogilvy Japan · Tokyo 2022</p>
   </div>
   <div class="reveal" style="transition-delay: 0.1s">
-    <h1 class="cs-hero__title"><span class="bold">Beyond Screens</span> — Immersive Brand <span class="bold">Architecture</span></h1>
+    <h1 class="cs-hero__title">The Sound of <span class="bold">Progress</span></h1>
   </div>
   <div class="reveal" style="transition-delay: 0.15s">
-    <p class="cs-hero__statement">A four-chapter immersive brand experience for Audi Q4 e-tron's Japan launch that won Ogilvy Agency of Record.</p>
+    <p class="cs-hero__statement">For the Japan launch of the Audi Q4 e-tron, I designed the sound of the night and coordinated the creative vendors behind its immersive rooms. Press play, and the DJ mix will follow you down the page.</p>
   </div>
-  <div class="reveal" style="transition-delay: 0.2s">
-    <div class="cs-hero__image" data-kanji="見" style="background:linear-gradient(160deg, #0A0806 0%, #1A140E 100%); --hero-kanji-color:rgba(255,255,255,0.04);">
-      <img src="../img/library/ogilvy/audi-experience-journey.png" alt="Audi Q4 e-tron experience journey map — touchpoints from opening act to USP installation" loading="eager" style="object-fit:cover; width:100%; height:100%;">
 
+  <div class="reveal" style="transition-delay: 0.2s">
+    <div class="mix-card" id="mix-card">
+      <button class="mix-play" type="button" data-mix-toggle aria-label="Play the DJ mix">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <div class="mix-meta">
+        <p class="mix-meta__label">Listen while you read<span class="mix-eq" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <p class="mix-meta__title">Q4 e-tron — DJ Mix</p>
+        <p class="mix-meta__note">A DJ mix for Audi’s e-tron theme: the feel of electric driving, in the brand’s own atmosphere · 35 min</p>
+      </div>
+      <div class="mix-bar" data-mix-seek role="slider" tabindex="0" aria-label="Position in the mix" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="mix-bar__fill" data-mix-fill></span>
+      </div>
+      <div class="mix-time"><span data-mix-now>0:00</span><span data-mix-total>35:23</span></div>
     </div>
   </div>
+  <div class="reveal" style="transition-delay: 0.25s">
+    <figure class="hero-shot">
+      <img src="../img/library/ogilvy/concept/entrance-gate.jpg" alt="Concept render of the entrance gate at night: circular LED rings of purple light lead guests toward the hall, with the Audi rings glowing over the door and the city skyline behind" loading="eager">
+      <figcaption>Concept render · the entrance gate of light rings</figcaption>
+    </figure>
+  </div>
 </section>
+
+<audio id="event-mix" src="../audio/audi-q4-etron-mix.m4a" preload="none" loop></audio>
 
 <!-- ===== OVERVIEW BAR ===== -->
 <div class="overview-bar reveal">
   <div class="overview-bar__inner">
     <div class="overview-bar__item">
       <p class="overview-bar__label">Role</p>
-      <p class="overview-bar__value">Head of Technology</p>
+      <p class="overview-bar__value">Sound Designer · Creative Vendor Coordination</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Timeline</p>
-      <p class="overview-bar__value">2022</p>
+      <p class="overview-bar__label">When</p>
+      <p class="overview-bar__value">November 2022</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Platform</p>
-      <p class="overview-bar__value">Physical installation, generative visuals, spatial audio, AR</p>
+      <p class="overview-bar__label">Where</p>
+      <p class="overview-bar__value">Shin-Toyosu Brillia Running Stadium, Tokyo</p>
     </div>
     <div class="overview-bar__item">
-      <p class="overview-bar__label">Team</p>
-      <p class="overview-bar__value">Ogilvy creative team + commissioned artists + production partners</p>
+      <p class="overview-bar__label">Agency</p>
+      <p class="overview-bar__value">Geometry Ogilvy Japan · Head of Technology</p>
     </div>
   </div>
 </div>
 
 <!-- ===== TAGS ===== -->
 <div class="tags reveal">
+  <span class="tag">Sound Design</span>
+  <span class="tag">DJ Mix</span>
   <span class="tag">Immersive Experience</span>
-  <span class="tag">Generative Visuals</span>
-  <span class="tag">Spatial Audio</span>
   <span class="tag">AR Performance</span>
-  <span class="tag">Brand Architecture</span>
+  <span class="tag">Vendor Coordination</span>
+  <span class="tag">Run of Show</span>
   <span class="tag">Audi</span>
-  <span class="tag">Real-Time Systems</span>
 </div>
 
-<!-- ===== METRICS ===== -->
-<div class="metrics reveal">
-  <div class="metrics__grid">
-    <div class="metrics__item">
-      <p class="metrics__value">4</p>
-      <p class="metrics__label">Experiential chapters</p>
-    </div>
-    <div class="metrics__item">
-      <p class="metrics__value">AoR</p>
-      <p class="metrics__label">Agency of Record won</p>
-    </div>
-    <div class="metrics__item">
-      <p class="metrics__value">0</p>
-      <p class="metrics__label">Technical failures (live event)</p>
-    </div>
-    <div class="metrics__item">
-      <p class="metrics__value">4</p>
-      <p class="metrics__label">Commissioned artists</p>
-    </div>
+<!-- ===== BRIEF NARRATIVE ===== -->
+<div class="brief-content reveal">
+
+  <h3>Designing a Night by Ear</h3>
+  <p>An electric car is almost silent, so the launch had to give it a voice. Audi asked for more than a reveal: a walk through rooms, each one about a side of the Q4 e-tron, from its lights to its materials to its digital life. I wanted the whole venue to feel like one piece of music that guests could walk through, so that the doors, the bar, the stage and the quiet corners all belonged to the same story.</p>
+  <p>The DJ mix at the top of this page is that story. I built it around Audi’s e-tron theme and brand atmosphere, to carry the feel of electric driving: smooth, quiet power that keeps moving forward. It played as guests arrived and between the stage moments, and set the tempo for the whole evening.</p>
+
+  <figure class="shot">
+    <img src="../img/library/ogilvy/concept/main-hall.jpg" alt="Concept render of the main hall: the Q4 e-tron on a lit stage under the arched roof, guests on a glowing floor, and a large art wall to the left" loading="lazy">
+    <figcaption>Concept render · the main hall, where technology and art share the space with the car</figcaption>
+  </figure>
+
+  <h3>A Run of Show Written in Sound</h3>
+  <p>On a live night, sound is the clock everyone follows. The lighting crew, the screens, the performers, the MC and the caterers all moved on the cues in this sheet, and every scene change was first a change in what the room could hear.</p>
+
+  <table class="ros">
+    <thead><tr><th>Time</th><th>Scene</th><th>Sound</th></tr></thead>
+    <tbody>
+      <tr><td>17:00</td><td>Doors open. Welcome bar, and the rooms open to explore</td><td class="ros__sound">DJ mix</td></tr>
+      <tr><td>17:30</td><td>The venue goes dark. Opening film</td><td class="ros__sound">Film sound</td></tr>
+      <tr><td>17:31</td><td>Welcome from the head of Audi Japan, then a talk with guests</td><td class="ros__sound">Stage mics</td></tr>
+      <tr><td>17:44</td><td>Photo session and press interviews. Catering opens</td><td class="ros__sound">DJ mix</td></tr>
+      <tr><td>18:00</td><td>Stage changeover. Lighting Progress opens to play</td><td class="ros__sound">DJ</td></tr>
+      <tr><td>18:15</td><td>Lights down again. Live AR dance performance at the Fusion Wall</td><td class="ros__sound">Performance score</td></tr>
+      <tr><td>18:19</td><td>Food, drinks and free time in the rooms</td><td class="ros__sound">DJ</td></tr>
+      <tr><td>18:39</td><td>Surprise film: drone footage over the National Stadium</td><td class="ros__sound">Film sound</td></tr>
+      <tr><td>18:42</td><td>Free time in the rooms</td><td class="ros__sound">DJ</td></tr>
+      <tr><td>18:57</td><td>Closing words from the MC, and guests leave</td><td class="ros__sound">DJ mix</td></tr>
+    </tbody>
+  </table>
+  <p class="ros__caption">From the run sheet for the press and partner evening. The dealer VIP evening ran the same night from 20:00, with the performance played twice.</p>
+
+  <h3>Rooms of Progress</h3>
+  <p>Each room told one part of the car's story. Sound was how guests knew they had crossed from one room into the next.</p>
+
+  <div class="rooms">
+    <div class="room"><img class="room__img" src="../img/library/ogilvy/concept/entrance-corridor.jpg" alt="Concept render of the entrance corridor: dark wooden walls, blue light lines along the floor, and the Audi rings glowing at the end" loading="lazy"><div class="room__body"><p class="room__name">Entrance</p><p class="room__text">A gate of light and a corridor that took guests out of the city and into the story before a word was spoken.</p></div></div>
+    <div class="room"><img class="room__img" src="../img/library/ogilvy/concept/welcome-car.jpg" alt="Concept render of the welcome area: the Q4 e-tron on a white plinth next to warm lights and lounge chairs" loading="lazy"><div class="room__body"><p class="room__name">Welcome Bar</p><p class="room__text">The first stop after the gate: a drink, the cars in view, and the mix setting the mood.</p></div></div>
+    <div class="room"><img class="room__img" src="../img/library/ogilvy/concept/touching-progress.jpg" alt="Concept render of Touching Progress: the Q4 e-tron in a room of red triangular light panels" loading="lazy"><div class="room__body"><p class="room__name">Touching Progress</p><p class="room__text">The Q4 e-tron up close. A touch on the panel beside the car set off an immersive light show inspired by its daytime running lights.</p></div></div>
+    <div class="room"><img class="room__img" src="../img/library/ogilvy/concept/creating-progress.jpg" alt="Concept render of Creating Progress: guests in silhouette before a wall of flowing pink and blue digital art" loading="lazy"><div class="room__body"><p class="room__name">Creating Progress</p><p class="room__text">A hands-on creative piece linking the car with technology and art, open to explore before the stage began.</p></div></div>
+    <div class="room"><img class="room__img" src="../img/library/ogilvy/concept/sustainable-dining.jpg" alt="Concept images for Sustainable Dining: dishes made from parts of ingredients that are usually thrown away" loading="lazy"><div class="room__body"><p class="room__name">Sustainable Dining</p><p class="room__text">Sustainability told through food: a menu made from parts of ingredients that are usually thrown away.</p></div></div>
+    <div class="room"><img class="room__img" src="../img/library/ogilvy/concept/sustainable-progress.jpg" alt="Concept render of Sustainable Progress: a car shape made of hanging lights, with a guest reaching towards it" loading="lazy"><div class="room__body"><p class="room__name">Sustainable Progress</p><p class="room__text">The recycled material in one Q4 e-tron, counted out as plastic bottles and woven with light into a car-shaped sculpture that guests walk beneath.</p></div></div>
+    <div class="room room--wide room--feature"><img class="room__img" src="../img/library/ogilvy/concept/exciting-progress.jpg" alt="Concept render of Exciting Progress: guests watching the Q4 e-tron on a stage in front of a large red screen" loading="lazy"><div class="room__body"><p class="room__name">Exciting Progress</p><p class="room__text">The Fusion Wall stage, where a live dancer and AR graphics shared one performance about the car's digital side.</p></div></div>
+    <div class="room room--wide"><div class="room__body"><p class="room__name">Lighting Progress</p><p class="room__text">A lighting piece guests could play with themselves, open between the stage moments.</p></div></div>
   </div>
+  <p class="concept-note">Images are concept renders from our planning documents. They show what we set out to build.</p>
+
+  <figure class="journey">
+    <img src="../img/library/ogilvy/audi-experience-journey.png" alt="Experience journey map for the Audi Q4 e-tron event, from the invitation and reminders before the event, through the entrance, the opening act and the chapters inside the venue, to the test drive" loading="lazy">
+    <figcaption>The experience journey we planned the night from: what each guest sees, hears and thinks, from the invitation to the test drive.</figcaption>
+  </figure>
+
+  <div class="shots">
+    <figure>
+      <img src="../img/library/ogilvy/concept/digital-invitation.jpg" alt="Concept of the digital invitation: a hand holding a phone with a Welcome screen and a Join button, next to screens of the event pages and an entry pass" loading="lazy">
+      <figcaption>Before the night · a personal digital invitation and entry pass</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/library/ogilvy/concept/ar-app.jpg" alt="Concept of the AR experience: a phone held up to the stage shows the dancers and the Q4 e-tron with AR graphics" loading="lazy">
+      <figcaption>During the show · guests hold up their phones to see the AR layer of the performance</figcaption>
+    </figure>
+  </div>
+
+  <h3>Many Vendors, One Cue Sheet</h3>
+  <p>The night was built by many specialist teams: set and stage builders, lighting, screens and the Fusion Wall, the AR performance team and its dancer, the DJ, the film and drone crew, catering and photography. My job was to bring their work together, so that each team knew what the others needed, when its moment came, and how it would sound in the room.</p>
+  <p>Most of that work happens before anyone arrives: drawings checked against the venue, speakers placed so the stage and the rooms do not fight each other, timings rehearsed until handovers felt natural. On the night it should look effortless. That is the point.</p>
+
+  <h3>What Stays With Me</h3>
+  <p>This project brought together the two things I care about most: sound and the systems behind an experience. My festival years taught me how a room reacts to music. Audi taught me how to give a whole venue, and the many teams who build it, one rhythm to follow.</p>
+
+  <p class="pull-quote">A launch is a piece of music you can walk through.</p>
+
 </div>
 
-<!-- ═══════════════════════════════════════════════════════════
-     cs-content: LAYOUT GRID  (toc sidebar | content column)
-     ═══════════════════════════════════════════════════════════ -->
-<div class="cs-content">
-
-  <!-- Table of Contents -->
-  <aside class="toc reveal">
-    <p class="toc__label">Contents</p>
-    <ul class="toc__list">
-      <li><a href="#context" class="active">Opening Context</a></li>
-      <li><a href="#work">The Work</a></li>
-      <li><a href="#impact">Impact</a></li>
-      <li><a href="#reflection">Reflection</a></li>
-      <li style="margin-top:20px; padding-top:12px; border-top: 1px solid var(--rule-40)"><a href="#recognition">Recognition</a></li>
-    </ul>
-  </aside>
-
-  <!-- ── content-col START ─────────────────────────────────── -->
-  <div>
-
-    <!-- OPENING CONTEXT -->
-    <div id="context" class="stard-section reveal">
-      <p class="stard-section__overline">Context</p>
-      <h2 class="stard-section__title">Launch Audi's Electric Future in Japan</h2>
-      <div class="stard-section__body">
-        <p>In November 2022, Audi Japan launched the Q4 e-tron at Shin-Toyosu Brillia Running Stadium in Tokyo. The challenge was creating an immersive four-chapter experience communicating Design, Sustainability, Digitalization, and Performance to 2000 attendees with zero technical failures.</p>
-        <p>As Head of Technology at Geometry Ogilvy Japan, I orchestrated five parallel systems — generative visuals, spatial audio, AR performance, interactive installations, and projection mapping — each with independent failsafe logic.</p>
-      </div>
-    </div>
-
-    <!-- THE WORK -->
-    <div id="work" class="stard-section reveal">
-      <p class="stard-section__overline">The Work</p>
-      <h2 class="stard-section__title">Four Chapters of Progress</h2>
-      <div class="stard-section__body">
-        <p>Chapter 1 — "Creating Progress": Real-time generative system with four commissioned artists created unique interactive outputs for each visitor.</p>
-
-        <p>Chapter 2 — "Sustaining Progress": Recycled materials installations with spatial audio reinforced sustainability narrative.</p>
-
-        <p>Chapter 3 — "Exciting Progress": Live AR performance with actor-dancer Moriyama Mirai synchronized to real-time choreography. Chapter 4 — Performance: Test drive experience completed the narrative arc.</p>
-
-        <div class="inline-image" data-kanji="創" data-label="AI-Assisted Campaign Concepting & Creative System">
-      <img src="../img/library/ogilvy/072-audi-etron-quattro.jpg" alt="Audi e-tron quattro — Ogilvy Japan launch event" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">
-      <span class="inline-image__label">AI-Assisted Campaign Concepting & Creative System</span>
-    </div>
-
-        <p>Technical reliability required redundant hardware, stress-testing at 300% load, and 50+ practice handoff sequences. Each system had independent failsafe logic — if one failed, others carried narrative continuity.</p>
-      </div>
-    </div>
-
-    <!-- IMPACT -->
-    <div id="impact" class="stard-section reveal">
-      <p class="stard-section__overline">Impact</p>
-      <h2 class="stard-section__title">Agency of Record</h2>
-      <div class="stard-section__body">
-        <p>The launch executed November 17, 2022 with zero technical failures. Ogilvy was appointed Audi Japan's Brand & Creative Agency of Record in January 2023, with coverage in Car Watch, CAR and DRIVER Japan, and EVsmart.</p>
-
-        <div class="ba-inline">
-          <div class="ba-inline__cell">
-            <p class="ba-inline__label ba-inline__label--before">Before</p>
-            <p class="ba-inline__text">Standard press event — vehicle reveal, speeches, static displays</p>
-          </div>
-          <div class="ba-inline__cell">
-            <p class="ba-inline__label ba-inline__label--after">After</p>
-            <p class="ba-inline__text">Four-chapter sensory journey — participation, materials, performance, driving</p>
-          </div>
-          <div class="ba-inline__cell">
-            <p class="ba-inline__label ba-inline__label--before">Before</p>
-            <p class="ba-inline__text">First project, no track record with Audi Japan</p>
-          </div>
-          <div class="ba-inline__cell">
-            <p class="ba-inline__label ba-inline__label--after">After</p>
-            <p class="ba-inline__text">Brand & Creative Agency of Record — January 2023</p>
-          </div>
-        </div>
-
-        <p>The methodology proved transferable: four-chapter narrative structure, failsafe thinking, and reliability under pressure became templates for future work.</p>
-      </div>
-    </div>
-
-    <!-- REFLECTION -->
-    <div id="reflection" class="stard-section reveal">
-      <p class="stard-section__overline">Reflection</p>
-      <h2 class="stard-section__title">Experiences as Narrative Architecture</h2>
-      <div class="stard-section__body">
-        <p>The four-chapter structure grounded narrative arc in how human attention works: medium and message must align. Immersive experiences are multi-platform systems requiring the same rigor as software — load testing, monitoring, reliability — and the same empathy as design — understanding perception, motion, and decision-making.</p>
-      </div>
-    </div>
-
-    <!-- RECOGNITION -->
-    <div id="recognition" class="recognition reveal">
-      <p class="recognition__title">Recognition</p>
-      <ul class="recognition__list">
-        <li>Audi Japan Agency of Record (Jan 2023)</li>
-        <li>Car Watch / CAR and DRIVER Japan Coverage</li>
-        <li>Zero Technical Failures</li>
-      </ul>
-    </div>
-
-  <!-- ── content-col END ───────────────────────────────────── -->
-  </div>
-<!-- ═══ /cs-content ══════════════════════════════════════════ -->
+<!-- RECOGNITION -->
+<div id="recognition" class="recognition reveal">
+  <p class="recognition__title">Recognition</p>
+  <ul class="recognition__list">
+    <li>Ogilvy appointed Audi Japan's Brand &amp; Creative Agency of Record (Jan 2023)</li>
+    <li>Coverage in Car Watch and CAR and DRIVER Japan</li>
+  </ul>
 </div>
 
 <!-- ===== PREV / NEXT ===== -->
@@ -244,13 +342,125 @@
   <p class="footer__copy">© 2026 Keisuke Shingu. All rights reserved.</p>
 </footer>
 
+<!-- ===== Floating mini player ===== -->
+<div class="mix-mini" id="mix-mini" aria-hidden="true">
+  <button class="mix-mini__btn" type="button" data-mix-toggle aria-label="Play the DJ mix" tabindex="-1">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  </button>
+  <p class="mix-mini__text"><strong>Q4 e-tron — DJ Mix</strong><span data-mix-now>0:00</span></p>
+</div>
+
 <!-- ===== Scripts ===== -->
 <script src="../js/scroll-reveal.js" defer></script>
 <script src="../js/weather-hero.js" defer></script>
 <script>
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   var snowZone = document.getElementById('snow-zone');
-  if (snowZone) WeatherHero.init(snowZone);
+  if (snowZone && window.WeatherHero) WeatherHero.init(snowZone);
+});
+
+/* Event mix: never autoplays; streams on first press, fades in and out, and a
+   mini player follows the reader once the hero card scrolls away. */
+(function () {
+  var audio = document.getElementById('event-mix');
+  var card = document.getElementById('mix-card');
+  var mini = document.getElementById('mix-mini');
+  if (!audio || !card || !mini) return;
+
+  var TARGET = 0.6, FADE_MS = 900, fadeRaf = 0, started = false;
+  var toggles = document.querySelectorAll('[data-mix-toggle]');
+  var nows = document.querySelectorAll('[data-mix-now]');
+  var fill = document.querySelector('[data-mix-fill]');
+  var seek = document.querySelector('[data-mix-seek]');
+  var total = document.querySelector('[data-mix-total]');
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function fade(to, done) {
+    cancelAnimationFrame(fadeRaf);
+    var from = audio.volume, t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, Math.max(0, (t - t0) / FADE_MS));
+      audio.volume = Math.min(1, Math.max(0, from + (to - from) * k));
+      if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done();
+    })(t0);
+  }
+  function setPlaying(on) {
+    document.body.classList.toggle('is-playing', on);
+    card.classList.toggle('is-playing', on);
+    mini.classList.toggle('is-playing', on);
+    toggles.forEach(function (b) { b.setAttribute('aria-label', on ? 'Pause the DJ mix' : 'Play the DJ mix'); });
+  }
+  function showMini(show) {
+    mini.classList.toggle('is-shown', show);
+    mini.setAttribute('aria-hidden', show ? 'false' : 'true');
+    mini.querySelector('button').tabIndex = show ? 0 : -1;
+  }
+  function play() {
+    if (!started) { audio.volume = 0; started = true; }
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { setPlaying(false); });
+    setPlaying(true);
+    fade(TARGET);
+  }
+  function pause() {
+    setPlaying(false);
+    fade(0, function () { audio.pause(); });
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () { audio.paused || !document.body.classList.contains('is-playing') ? play() : pause(); });
+  });
+
+  audio.addEventListener('loadedmetadata', function () { if (total) total.textContent = fmt(audio.duration); });
+  audio.addEventListener('timeupdate', function () {
+    var t = fmt(audio.currentTime);
+    nows.forEach(function (n) { n.textContent = t; });
+    if (audio.duration && fill) {
+      var pct = audio.currentTime / audio.duration * 100;
+      fill.style.width = pct + '%';
+      seek.setAttribute('aria-valuenow', Math.round(pct));
+    }
+  });
+
+  function seekTo(frac) {
+    if (!audio.duration) return;
+    audio.currentTime = Math.min(Math.max(frac, 0), 1) * audio.duration;
+  }
+  seek.addEventListener('click', function (e) {
+    if (!started) play();
+    var r = seek.getBoundingClientRect();
+    var go = function () { seekTo((e.clientX - r.left) / r.width); };
+    audio.duration ? go() : audio.addEventListener('loadedmetadata', go, { once: true });
+  });
+  seek.addEventListener('keydown', function (e) {
+    if (!audio.duration) return;
+    if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 15); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 15); e.preventDefault(); }
+  });
+
+  // Mini player appears once the reader has started the mix and the hero card is out of view.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      showMini(started && !entries[0].isIntersecting);
+    }, { threshold: 0 }).observe(card);
+    audio.addEventListener('play', function () {
+      var r = card.getBoundingClientRect();
+      showMini(r.bottom < 0 || r.top > window.innerHeight);
+    });
+  }
+
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'Q4 e-tron — DJ Mix',
+      artist: 'Keisuke Shingu',
+      album: 'Audi Q4 e-tron Japan launch, 2022'
+    });
+    navigator.mediaSession.setActionHandler('play', play);
+    navigator.mediaSession.setActionHandler('pause', pause);
+  }
 })();
 </script>
 </body>
